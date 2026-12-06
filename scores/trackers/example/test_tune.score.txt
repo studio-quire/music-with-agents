@@ -1,0 +1,74 @@
+# test tune | test-tune |  | 125 BPM (changes at 1 bars) | 4/4 | bars 1-16 | source: tracker module (MOD, test_tune.mod)
+# bar numbers count from 1 at the song's start, in the order the module plays (repeats played out); positions in sixteenths from the bar's start, notes as pitch/length in sixteenths, pitch c4=middle C; pitches are the composer's own notes moved by each sample's measured tuning ('?' = no tuning found, written note kept); =N same as bar N of this track; =name the same notes as that track in this bar; chords low-to-high with +; BPM counts quarter notes
+# tracks: bass(93) lead(67) | drums: 128 hits (k=kick s=snare t=tom h=hat r=ride c=crash p=perc)
+# grid: 4 rows to a beat, 16 to a bar (rows per beat chosen to put the tempo at 125 BPM); '(pattern N)' marks where the module starts playing its pattern N, so a pattern number seen again is the composer repeating a block
+# arpeggio (a channel cycling through a chord's notes every tick) printed as the chord: lead(4)
+# drums: 2 samples named as drums, 1 judged drums by their sound (sample 3=h: their letters are guesses)
+# echoes left out (a channel repeating another's notes a little later and more quietly, the tracker way of writing a delay effect): channel 4 repeats channel 3 3 rows later, more quietly (67 notes)
+# 1 notes reached by portamento or a slide, printed at the pitch they reach
+# sounding off the written note's pitch class by their sample's measured tuning (followed): lead -5
+# the whole module sounds -0.16 semitone off A440 (taken out)
+[1]  (pattern 0)
+bass: 0 a2/3 3 a2/3 6 a3/2 8 a2/3 11 a2/3 14 e3/2
+lead: 0 e5/4 4 d5/2 6 c5/2 8 a4/4 12 c5/4
+drums: k...s...k...s... | h: ..x...x...x...x.
+[2]
+bass: 0 f2/3 3 f2/3 6 f3/2 8 f2/3 11 f2/3 14 c3/2
+lead: 0 f4+a4+c5/8 8 c5/4 12 a4/4
+drums: =1
+[3]
+bass: 0 c3/3 3 c3/3 6 c4/2 8 c3/3 11 c3/3 14 g3/2
+lead: 0 g4/2 2 c5/2 4 e5/4 8 g5/4 12 e5/4
+drums: =2
+[4]
+bass: 0 g2/3 3 g2/3 6 g3/2 8 g2/3 11 g2/3 14 d3/2
+lead: 0 d5/8 8 b4/4 12 g4/4
+drums: =3
+[5]  (pattern 1)
+bass: =1
+lead: 0 a5/4 4 g5/2 6 e5/2 8 d5/2 10 e5/2 12 c5/4
+drums: =4
+[6]  (pattern 1)
+bass: =5
+lead: =5
+drums: =5
+[7]
+bass: =2
+lead: 0 c5/4 4 a4/4 8 f4/4 12 a4/4
+drums: =6
+[8]
+bass: 0 g2/8 8 d3/4 12 g2/4
+lead: 0 b4/4 4 d5/4 8 g5/4 12 d5/4
+drums: =7
+[9]
+bass: 0 e2/3 3 e2/3 6 e3/2 8 e2/3 11 e2/3 14 b2/2
+lead: 0 g#4+b4+e5/8 8 b4/4 12 e5/4
+drums: k...s...k.k.s... | h: ..x...x.......x.
+[10]  (pattern 0)
+bass: =6
+lead: =1
+drums: =8
+[11]
+bass: =7
+lead: =2
+drums: =10
+[12]
+bass: =3
+lead: =3
+drums: =11
+[13]
+bass: =4
+lead: =4
+drums: =12
+[14]  (pattern 2, bpm 150)
+bass: =10
+lead: 0 e5/2 2 d5/2 4 c5/2 6 b4/2 8 a4/8
+drums: =13
+[15]
+bass: =11
+lead: 0 f4+a4+c5/4 4 a4/4 8 c5/4 12 f5/4
+drums: =14
+[16]
+bass: =9
+lead: 0 e5/8 8 g#4/4 12 b4/4
+drums: =15

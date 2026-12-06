@@ -1,0 +1,4 @@
+.state/
+out/
+examples/out/
+__pycache__/

@@ -1,0 +1,11 @@
+# For notes_kept.py check (Basic Pitch scored by mir_eval), in its own Python 3.11 environment. As tested.
+# basic-pitch runs its model through onnxruntime when TensorFlow is absent; on Windows pip also pulls in
+# tensorflow 2.14, which then needs numpy below 2. resampy (a basic-pitch dependency) imports pkg_resources,
+# which setuptools 81 dropped.
+basic-pitch==0.4.0
+mir-eval==0.8.2
+onnxruntime==1.32.0
+numpy==1.26.4
+setuptools==78.1.0
+soundfile==0.14.0
+mido==1.3.3

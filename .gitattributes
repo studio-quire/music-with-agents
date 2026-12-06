@@ -1,0 +1,13 @@
+* text=auto
+*.mid binary
+*.wav binary
+*.mp3 binary
+*.flac binary
+*.ogg binary
+*.mod binary
+*.xm binary
+*.s3m binary
+*.it binary
+*.sf2 binary
+*.png binary
+*.npy binary

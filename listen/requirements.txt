@@ -1,0 +1,10 @@
+# ears.py and ears_calibrate.py, CPU only. As tested now (Python 3.14); the calibration itself was made with
+# torch 2.11 and transformers 4.45.1 on Python 3.11, and reproduces exactly on these.
+torch==2.9.1
+transformers==4.57.3
+huggingface_hub==0.36.0
+numpy==2.3.5
+scipy==1.16.3
+soundfile==0.14.0
+# ears_sets.py sonatina also uses mido, and sfizz_render
+mido==1.3.3

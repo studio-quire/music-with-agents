@@ -1,0 +1,12 @@
+# What scores/ was run with (Python 3.14.10 on Windows 11). Each folder needs only part of this:
+#   midi/, checks/, reading/, game-pc/          mido, numpy (checks/trust_compare.py)
+#   bms/, trackers/                             numpy, scipy, soundfile, mido
+#   notation/                                   music21, mido
+#   datasets/                                   mido, pandas (dcml_to_midi.py)
+#   game-console/                               numpy, mido, plus VGMTrans and a libgme build (game-console/README.md)
+numpy==2.3.5
+scipy==1.16.3
+soundfile==0.14.0
+mido==1.3.3
+music21==10.5.2
+pandas==2.3.3
