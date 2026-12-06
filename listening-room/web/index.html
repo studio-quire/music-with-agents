@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Listening room</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts/geist/face.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="glass.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.6" height="13" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5.5" width="3.6" height="13" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M18 6.5v11L10 12z" fill="currentColor" stroke="none"/><path d="M6.5 6.5v11"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12"/><path d="M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.2"/><path d="M6.8 15.4C9 8 15 6 19.5 7.5"/><path d="M16.5 4.5l3 3-3.4 2.6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.5h9l1-12.5"/></symbol>
+  <symbol id="i-from" viewBox="0 0 24 24"><path d="M9 6.5v11l8.5-5.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/><path d="M3.5 16.5L12 21l8.5-4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<canvas id="field" aria-label="The piece's notes"></canvas>
+
+<header class="top">
+  <button class="cap pick" id="pick" aria-haspopup="menu"><b id="title">…</b><span id="vlabel"></span><svg class="ico sm"><use href="#i-down"/></svg></button>
+  <span class="grow"></span>
+  <button class="cap others" id="others" hidden aria-pressed="false"><svg class="ico sm"><use href="#i-eye"/></svg><span id="others-text"></span></button>
+  <div class="cap zoom" role="group" aria-label="Zoom">
+    <button class="z" id="zoom-out" aria-label="Zoom out" title="Zoom out (↓)"><svg class="ico"><use href="#i-minus"/></svg></button>
+    <button class="z" id="zoom-in" aria-label="Zoom in" title="Zoom in (↑)"><svg class="ico"><use href="#i-plus"/></svg></button>
+  </div>
+  <button class="icon-btn" id="show-tracks" aria-label="Instruments" title="Instruments"><svg class="ico"><use href="#i-layers"/></svg></button>
+  <button class="icon-btn" id="show-list" aria-label="All marks" title="All marks"><svg class="ico"><use href="#i-list"/></svg><span class="badge" id="count" hidden></span></button>
+</header>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+
+<p class="hint" id="hint" hidden></p>
+<div class="tip" id="tip" hidden></div>
+
+<div class="bottom" id="bottom">
+  <div class="strip"><canvas id="overview" aria-label="The whole piece: tap or drag to go somewhere"></canvas></div>
+  <div class="dock">
+    <div class="transport">
+      <button class="icon-btn" id="back" aria-label="Back a bar" title="Back a bar (←)"><svg class="ico"><use href="#i-back"/></svg></button>
+      <button class="icon-btn play primary" id="play" aria-label="Play" title="Play (space)" disabled><svg class="ico"><use href="#i-play"/></svg></button>
+      <div class="pos" id="pos"><b id="pos-bar">Bar 1</b><span id="pos-rest">beat 1</span></div>
+      <div class="range cap" id="range" hidden>
+        <button class="loop" id="loop" aria-pressed="true" title="Loop this passage"><svg class="ico sm"><use href="#i-loop"/></svg><span id="range-text"></span></button>
+        <button class="x" id="range-x" aria-label="Stop looping and let go of this passage" title="Let go"><svg class="ico sm"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="say">
+      <div class="target" id="target">
+        <span class="dot" id="target-dot"></span><span class="what" id="target-text"></span>
+        <span class="acts">
+          <button class="act" id="act-from" title="Play from here"><svg class="ico sm"><use href="#i-from"/></svg><span>Play from here</span></button>
+          <button class="act" id="act-link" title="Link this to another place"><svg class="ico sm"><use href="#i-link"/></svg><span>Link</span></button>
+          <button class="act" id="act-del" title="Delete this mark"><svg class="ico sm"><use href="#i-trash"/></svg><span>Delete</span></button>
+          <button class="act x" id="act-x" title="Let go (Esc)" aria-label="Let go"><svg class="ico sm"><use href="#i-x"/></svg></button>
+        </span>
+      </div>
+      <div class="field">
+        <textarea id="words" rows="1" enterkeyhint="send" placeholder="Write while it plays…" aria-label="Your words"></textarea>
+        <button class="send" id="send" aria-label="Save" hidden><svg class="ico"><use href="#i-send"/></svg></button>
+      </div>
+    </div>
+    <button class="btn primary hand" id="mark" title="Mark this moment (Enter)"><svg class="ico"><use href="#i-pin"/></svg><span>Mark</span></button>
+  </div>
+</div>
+
+<aside class="panel" id="panel" hidden>
+  <header class="panel-head"><h2 id="panel-title"></h2><span class="grow"></span><button class="icon-btn" id="panel-x" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></header>
+  <div class="panel-body" id="panel-body"></div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>

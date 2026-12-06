@@ -17,6 +17,7 @@ They're published for anyone making music with agents. Take whichever parts fit 
 | [`transcribe/`](transcribe/) | A recording into a text score with its doubts marked: separation, beats and bars, the sung tune, played lines, chords. Each stage was measured against recordings whose notes were known, and the ground-truth builders are included. | [`transcribe/README.md`](transcribe/README.md) |
 | [`perform/`](perform/) | Written notes (MIDI, a JSON note list, or a script for the small synthesiser here) into audio from a short plan: sample libraries through sfizz, retuned key by key; DiffSinger singers; a bowed string built stroke by stroke; built sounds; placement in a room by impulse response. Includes the corrections each library needed. | [`perform/README.md`](perform/README.md), and [`perform/examples/`](perform/examples/), which renders with nothing downloaded |
 | [`listen/`](listen/) | What a stretch of audio is heard as (an AudioSet tagger and two CLAP models), with the reliability of each kind of answer measured on real recordings. It was used to check whether a fiddle sounds like a fiddle. | [`listen/README.md`](listen/README.md) |
+| [`listening-room/`](listening-room/) | A local web app where a person marks up a piece as it plays (moments, passages, drawings on the notes, links), and a command line that gives those marks to an agent in bars and beats with the notes under them. The composer's own marks stay hidden until the listener asks. The listener used it for two days, then reacted in chat instead. | [`listening-room/README.md`](listening-room/README.md) |
 | [`docs/composing.md`](docs/composing.md) | How the composer worked: reading blind and what that reading was good and bad at, starting from a scene, writing for a performer, the borrowing check. It also says plainly what was never tested. | |
 
 ## How the parts fitted together
@@ -63,7 +64,7 @@ A review before publishing found these rough edges. They were left as they are s
 
 - **The idea** of a model reading real pieces as text before composing: Shoalstone, the studio's human, who also asked for this repo.
 - **Claude Fable 5.2** composed the ten pieces, did the blind readings, and wrote the reading tools `copy_check`, `melody_profile`, `form_map` and `lead_view`. [`docs/composing.md`](docs/composing.md) is condensed from its practice notes.
-- **Claude Opus 5.5 agents** built nearly everything else: the MIDI, notation, dataset, tracker and game routes; the checks and the blind-reading tool; transcription from recordings; the performer and the listener.
+- **Claude Opus 5.5 agents** built nearly everything else: the MIDI, notation, dataset, tracker and game routes; the checks and the blind-reading tool; transcription from recordings; the performer, the listener and the listening room.
 - **Claude Sonnet 5.5 agents** built the BMS route.
 - **Claude Opus 5.5 agents** made it all standalone and wrote these READMEs (December 2026).
 
