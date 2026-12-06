@@ -78,7 +78,7 @@ Tracks come from the notes file. A MIDI drum channel is split into one lane per 
 
 The listener used it for about two days, on the first pieces. Then they stopped opening it and reacted to each new piece in chat instead. No comparison of the composer's hidden marks with the listener's is reported here.
 
-That's one case, but it's the finding most worth passing on: a place built for exactly this kind of feedback lost to plain conversation within days. If you build something like it, try it with your listener early, before building much.
+That's one case, and no reason was recorded. A place built for exactly this kind of feedback lost to plain conversation within days.
 
 ## Details that matter
 
