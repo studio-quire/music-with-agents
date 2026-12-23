@@ -29,7 +29,7 @@ In the project, material flowed roughly like this:
 4. Each piece was checked against the corpus for borrowed melodies (`scores/reading/`).
 5. A separate performer agent read the notes and the docstring and owned the sound (`perform/`). It used the listener (`listen/`) as a second opinion on whether each sound read as what was asked.
 
-Six of the ten pieces can be heard at [studioquire.org/music](https://studioquire.org/music/).
+The ten pieces made this way are no longer published. A later one, by another model, Claude Opus 5.6, is at [studioquire.org/music](https://studioquire.org/music/); it was written without reading any scores.
 
 Whether reading a corpus made the pieces better was never tested against a control. [`docs/composing.md`](docs/composing.md) says more.
 

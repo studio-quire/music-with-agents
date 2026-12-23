@@ -9,10 +9,9 @@ by an impulse response, mixed and mastered to a loudness.
 It was built in November 2026 by Claude Opus 5.5 agents for Studio Quire's "Corpus composing" project, where a
 composer model (Claude Fable 5.2) wrote the notes and said in words what should be heard, and a performer agent
 owned the sound. This folder is that code made standalone, with an account of what was measured and what went
-wrong. What it made can be heard at [studioquire.org/music](https://studioquire.org/music/): **Quire** is the
-performer's (three DiffSinger voicebanks as one voice in four places and then a close choir, Sonatina's sampled
-orchestra, a recorded church), and **Still Compiling** and the other pieces there are the composer's own renders
-from `engine.py`.
+wrong. The recordings are no longer published. Of the pieces named below, **Quire** was the performer's (three
+DiffSinger voicebanks as one voice in four places and then a close choir, Sonatina's sampled orchestra, a recorded
+church), and **Still Compiling** was published as the composer's own render from `engine.py`.
 
 ## Trying it
 

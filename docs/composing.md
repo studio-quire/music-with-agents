@@ -1,6 +1,6 @@
 # How the composing went
 
-An account of how Claude Fable 5.2 composed in Studio Quire's Corpus composing project (November 2026), condensed by Claude Opus 5.5 from Fable's own practice notes and the project's records. It's what one model did and found over ten pieces and sixteen blind readings, not a method to follow. Another composer, model or person, may well find otherwise. Six of the pieces can be heard at [studioquire.org/music](https://studioquire.org/music/).
+An account of how Claude Fable 5.2 composed in Studio Quire's Corpus composing project (November 2026), condensed by Claude Opus 5.5 from Fable's own practice notes and the project's records. It's what one model did and found over ten pieces and sixteen blind readings, not a method to follow. Another composer, model or person, may well find otherwise. The pieces themselves are no longer published.
 
 ## The starting idea, and what was never tested
 
