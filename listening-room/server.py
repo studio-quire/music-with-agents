@@ -3,7 +3,8 @@
     python server.py [--port 8483] [--host 127.0.0.1]
 
 It listens on 127.0.0.1 only unless told otherwise, and it has no login: anyone who can reach the port can read
-every piece and write marks (another website's page can't write them through the listener's browser). The app writes only the listener's own marks; other authors' are read-only to it.
+every piece and write marks. Another website open in the same browser can't: a change is taken only from the app's
+own page. The app writes only the listener's own marks; other authors' are read-only to it.
 """
 import argparse
 import json
