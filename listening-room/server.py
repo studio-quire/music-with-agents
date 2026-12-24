@@ -3,7 +3,7 @@
     python server.py [--port 8483] [--host 127.0.0.1]
 
 It listens on 127.0.0.1 only unless told otherwise, and it has no login: anyone who can reach the port can read
-every piece and write marks. The app writes only the listener's own marks; other authors' are read-only to it.
+every piece and write marks (another website's page can't write them through the listener's browser). The app writes only the listener's own marks; other authors' are read-only to it.
 """
 import argparse
 import json
@@ -106,6 +106,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def change(self, fn):
         """A change to the marks: one at a time, and any failure answered rather than dropping the connection."""
+        origin = self.headers.get("origin")
+        if origin and urlparse(origin).netloc != self.headers.get("host"):
+            # any web page open in the same browser can send a POST here, and an agent reads these marks as the listener's
+            return self.send(403, {"error": "marks can only be changed from the app's own page"})
         try:
             with WRITE:
                 return fn()
