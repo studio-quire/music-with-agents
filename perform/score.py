@@ -26,6 +26,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass, field
+from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNPITCHED = {"kick", "snare", "clap", "chh", "ohh", "ride", "crash", "tom", "riser", "swell", "impact", "gust"}
@@ -334,18 +335,33 @@ def load(path):
     raise ValueError(f"{path}: a .mid, .json or engine .py piece, please")
 
 
+def _meters(score):
+    """[(sixteenth, numerator, denominator)] wherever the bars change length; none for 4/4 throughout, MIDI's default."""
+    out, last = [], None
+    for a, b in zip(score.bar_starts, score.bar_starts[1:]):
+        size = Fraction((b - a) / 16).limit_denominator(64)
+        d = max(4, size.denominator)
+        if size != last and size > 0 and d & (d - 1) == 0:
+            out.append((a, int(size * d), d))
+            last = size
+    return [] if all(n == d for _, n, d in out) else out
+
+
 def write_midi(score, path, names=None):
-    """One MIDI track per score track, 480 ticks a beat, the piece's tempo map; unpitched tracks on channel 10."""
+    """One MIDI track per score track, 480 ticks a beat, the piece's tempo map and bar lengths; unpitched tracks on
+    channel 10. A Score keeps how long each bar is, not how it was written, so 6/8 comes out as 3/4."""
     import mido
     tpb = 480
     per16 = tpb / 4
     mf = mido.MidiFile(ticks_per_beat=tpb)
     meta = mido.MidiTrack()
     meta.append(mido.MetaMessage("track_name", name=score.title or score.name, time=0))
+    events = [(int(round(p * per16)), 1, "set_tempo", {"tempo": int(round(s * 4 * 1e6))})
+              for p, _, s in (score.tempo or [(0.0, 0.0, score.s16)])]
+    events += [(int(round(p * per16)), 0, "time_signature", {"numerator": n, "denominator": d}) for p, n, d in _meters(score)]
     now = 0
-    for p, _, s in (score.tempo or [(0.0, 0.0, score.s16)]):
-        tick = int(round(p * per16))
-        meta.append(mido.MetaMessage("set_tempo", tempo=int(round(s * 4 * 1e6)), time=tick - now))
+    for tick, _, kind, values in sorted(events, key=lambda e: e[:2]):
+        meta.append(mido.MetaMessage(kind, time=tick - now, **values))
         now = tick
     mf.tracks.append(meta)
     chan = 0
