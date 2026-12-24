@@ -72,7 +72,7 @@ def main():
                         if v is not None and (low is None or v < low):
                             low = v
         if name.lower() in want:
-            if not keep and not re.fullmatch(r"=\d+", text.strip()):
+            if not keep and not text.startswith("="):    # '=N' and '=name' (a doubled track) stay as they are
                 toks, out = text.split(), []
                 for pos, tok in zip(toks[0::2], toks[1::2]):
                     pitches, _, length = tok.partition("/")

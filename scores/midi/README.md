@@ -33,7 +33,7 @@ The pitches are exact by construction: the score is only as good as the file. In
 - **The shift can misfire on triplet-heavy music**, moving a piece by up to a sixteenth. The game-music route sets `shift: 0`, since a sound driver's ticks are its own grid; do the same for any source whose ticks you trust.
 - **Files sequenced at double speed** printed bars half as long as the music's, at tempos of 260 and more. The half-tempo rule caught them (four fast solos in the jazz set, among others).
 - **Sequencers' small offsets** (flams, early doublings, humanised timing) filled scores with near-misses like `9.92` until onsets within a tenth of a sixteenth of the grid were snapped.
-- **Doublings** in game and band MIDI (a part played by two instruments, or in octaves) repeated whole lines; `=name` fixed that. The reading tools here treat such a bar as empty, so `../reading/form_map.py` undercounts doubled tracks.
+- **Doublings** in game and band MIDI (a part played by two instruments, or in octaves) repeated whole lines; `=name` fixed that. `../reading/form_map.py` treats such a bar as empty, so it undercounts doubled tracks.
 - **Track names** turned out to be unreliable as part names (a song's title on every track, a sequencer's credit, "Untitled"); the rule above keeps a name only when it seems to name the part.
 - **The header said "pitches exact" for everything**, including hand transcriptions that merely passed through MIDI. `pitch_note` now lets a converter say what the pitches are (the jazz reader says "as the transcribers heard them").
 

@@ -4,10 +4,11 @@ melody_profile.py). A library, no command line.
   bars(path)   {track: {bar: [(pos, [pitches], unsure flags, length)]}} with '=N' and '=name(+-k)' resolved
   as_score(path)  a score.txt path for a score.txt, a folder holding one, or a MIDI file (scored by midi_score.py
                into a temporary folder)
-Drum, chord-symbol and bar-note lines are skipped.
+Drum, chord-symbol and bar-note lines are skipped (a pitched track that is itself named 'chords' is kept).
 """
 import os, re, sys, tempfile
 
+CHORD_ROW = re.compile(r"chords( \([^)]*\))?$")            # 'chords' or 'chords (experts)', holding symbols, not notes
 NOTE = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 PITCH = re.compile(r"([a-g])(#?)(-?\d+)(\??)$")
 
@@ -41,9 +42,9 @@ def bars(path):
         if bar is None or ": " not in line or line.startswith("#"):
             continue
         name, body = line.split(": ", 1)
-        if name == "drums" or name.startswith("chords"):
-            continue
         body = body.strip()
+        if name == "drums" or (CHORD_ROW.match(name) and not re.match(r"=|\S+ [a-g]#?-?\d", body)):
+            continue
         ref = re.fullmatch(r"=(-?\d+)", body)
         dbl = re.fullmatch(r"=(.+?)(?:\(([+-]\d+)\))?", body)
         if ref:
