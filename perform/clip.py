@@ -33,7 +33,7 @@ def lufs(x, sr):
 def cut(x, sr, t0, t1, fade_in=0.4, fade_out=2.5):
     a, b = int(t0 * sr), min(len(x), int(t1 * sr))
     y = x[a:b].copy()
-    fi, fo = int(fade_in * sr), int(fade_out * sr)
+    fi, fo = min(len(y), int(fade_in * sr)), min(len(y), int(fade_out * sr))
     if fi:
         y[:fi] *= np.linspace(0, 1, fi)[:, None] ** 2
     if fo:
