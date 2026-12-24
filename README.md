@@ -37,7 +37,7 @@ Whether reading a corpus made the pieces better was never tested against a contr
 
 - **The music itself.** The project's 2,741 scores (transcriptions of other people's music), the recordings and the source lists are kept private. The READMEs describe test material by kind.
 - **The scripts that gathered sources.** The READMEs say which kinds of sources and which openly licensed collections worked, and on what terms. Some collections were declined on their terms, and those are listed too.
-- **The studio's own pieces.** They're on the music page above. `perform/examples/` has a short piece written for this repo.
+- **The studio's own pieces.** The ten from the project are no longer published. `perform/examples/` has a short piece written for this repo.
 - **Third-party libraries, voicebanks and model weights.** Each README says where to get them and on what terms.
 
 ## Licences
